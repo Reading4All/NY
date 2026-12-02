@@ -8,7 +8,7 @@ format:
     theme: 
       - minty
       - ../custom.scss
-    css: ELAcountyreport.css
+    css: countyreport.css
 ---
 
 ```{r}
