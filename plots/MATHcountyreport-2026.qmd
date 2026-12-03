@@ -423,11 +423,12 @@ fig2 = {
 </a>
 
 ::: {#notesCollapse .collapse}
-* Sourcedata (download): [NYSED Report Card DB]("https://data.nysed.gov/downloads.php"), "Annual EM MATH", spring data
-* Sourcedata (webpage): [NYSED Report Card](https://data.nysed.gov/lists.php?type=district")
-* (X%) = % of Students Proficient = 100 x #Proficient/Total# in Cohort
-* A missing bar indicates data is unavailable (likely due to small cohort size)
-* Not Tested - includes 7th and 8th graders opt-outs and students who take the Math Regents instead
+* Sourcedata (download): [NYSED Report Card DB](https://data.nysed.gov/downloads.php) (Annual EM MATH spring databases)
+* Sourcedata (webpage): [NYSED Report Card](https://data.nysed.gov/lists.php?type=district)
+  or update [this direct link](https://data.nysed.gov/essa.php?instid=800000038068&year=2026&createreport=1&38MATH=1) with the year(2026) and district code(800000038068) you'd like<br>
+* All Grades(3_8) Data is calculated using each year's data (except All_Students which districts report) 
+* A missing bar indicates data is unavailable (due to small cohort size, or selected cohort data not reported)
+* #Not Tested - 7th and 8th grade students who opted out of took the Math Regents instead
 :::
 
 ## ${cohortPlot1_short}
@@ -570,10 +571,11 @@ fig1 = {
 </a>
 
 ::: {#notesCollapse .collapse}
-* Sourcedata (download): [NYSED Report Card DB]("https://data.nysed.gov/downloads.php"), "Annual EM MATH", spring data
-* Sourcedata (webpage): [NYSED Report Card](https://data.nysed.gov/lists.php?type=district")
-* (X%) = % of Students Proficient = 100 x #Proficient/Total# in Cohort
-* A missing bar indicates data is unavailable (likely due to small cohort size)
+* Sourcedata (download): [NYSED Report Card DB](https://data.nysed.gov/downloads.php) (Annual EM MATH spring databases)
+* Sourcedata (webpage): [NYSED Report Card](https://data.nysed.gov/lists.php?type=district)
+  or update [this direct link](https://data.nysed.gov/essa.php?instid=800000038068&year=2026&createreport=1&38MATH=1) with the year(2026) and district code(800000038068) you'd like<br>
+* All Grades(3_8) Data is calculated using each year's data (except All_Students which districts report) 
+* A missing bar indicates data is unavailable (due to small cohort size, or selected cohort data not reported)
 * #Not Tested - 7th and 8th grade students who opted out of took the Math Regents instead
 :::
 
@@ -644,21 +646,21 @@ fig1 = {
 <!-- } -->
 
 <!-- ``` -->
-<a data-bs-toggle="collapse"
-   href="#notesCollapse"
-   role="button"
-   aria-expanded="false"
-   aria-controls="notesCollapse"
-   class="footer-bar notes-toggle-link">
-  <span class="toggle-sign"></span>Data Sources &amp; Notes
-</a>
+<!-- <a data-bs-toggle="collapse" -->
+<!--    href="#notesCollapse" -->
+<!--    role="button" -->
+<!--    aria-expanded="false" -->
+<!--    aria-controls="notesCollapse" -->
+<!--    class="footer-bar notes-toggle-link"> -->
+<!--   <span class="toggle-sign"></span>Data Sources &amp; Notes -->
+<!-- </a> -->
 
-::: {#notesCollapse .collapse}
-* Sourcedata (download): [NYSED Report Card DB]("https://data.nysed.gov/downloads.php"), "Annual EM MATH", spring data
-* Sourcedata (webpage): [NYSED Report Card](https://data.nysed.gov/lists.php?type=district")
-* (X%) = % of Students Proficient = 100 x #Proficient/Total# in Cohort
-* Bar opacity reflects ${cohortPlot2_short} test participation — lighter bar = higher opt-out rate
-:::
+<!-- ::: {#notesCollapse .collapse} -->
+<!-- * Sourcedata (download): [NYSED Report Card DB]("https://data.nysed.gov/downloads.php"), "Annual EM MATH", spring data -->
+<!-- * Sourcedata (webpage): [NYSED Report Card](https://data.nysed.gov/lists.php?type=district") -->
+<!-- * (X%) = % of Students Proficient = 100 x #Proficient/Total# in Cohort -->
+<!-- * Bar opacity reflects ${cohortPlot2_short} test participation — lighter bar = higher opt-out rate -->
+<!-- ::: -->
 
 :::
 :::
