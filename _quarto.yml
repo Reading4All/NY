@@ -22,11 +22,16 @@ website:
             href: plots/DistrictELAGrowth-to2026.html
           - text: "ELA Scores, byCounty, 2026"
             href: plots/ELAcountyreport-2026.html
-          - text: "Salaries & Staff Counts"
+          - text: "---"
+          - text: "MATH Scores, byCounty, 2026"
+            href: plots/MATHcountyreport-2026.html
+          - text: "---"
+          - text: "Salaries & Staff Counts, 2025"
             href: plots/DistrictStaffCountsSalaries-to2025.html
-          - text: "SPED Spending, ST3 Breakdown"
+          - text: "---"
+          - text: "SpEd Spending, ST3 Breakdown"
             href: plots/SPED_ST3-2025.html
-          - text: "SPED Spending, SLSF Trends"
+          - text: "SpEd Spending, SLSF Trends"
             href: plots/SPED_Spending-to2025.html
           - text: "---"
           - text: "Archive"
