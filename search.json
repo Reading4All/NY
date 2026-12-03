@@ -21,6 +21,34 @@
     "text": "SOURCE DATA, R script to Create the Clean DATA file:\n\nSource Data, “Report Card Database” from: https://data.nysed.gov/downloads.php\n\nR Script to clean it: Clean_ELA_ANYYEAR-filePerSeason.R"
   },
   {
+    "objectID": "data/Future/LRE,PLACEMENT/SOURCEDATA---enrollment-nonpublic.html",
+    "href": "data/Future/LRE,PLACEMENT/SOURCEDATA---enrollment-nonpublic.html",
+    "title": "Open School Data (NY)",
+    "section": "",
+    "text": "**Cleaned DATA file: enrollment-by-district-of-residence-nonpublic.csv * with school years (ending): 2021-2025\n**SOURCE DATA, and Steps to Clean:\n* Source Data: annual “enrollment-by-districts-of-residence-and-attendance-nonpublic-20XX-XX.xlsx” files, from: https://www.p12.nysed.gov/irs/statistics/nonpublic/home.html\n* R Script to clean and merge them: enrollment-by-districts-of-residence-nonpublic–MergeClean.R"
+  },
+  {
+    "objectID": "data/MATH/SOURCEDATA-MATH.html",
+    "href": "data/MATH/SOURCEDATA-MATH.html",
+    "title": "Open School Data (NY)",
+    "section": "",
+    "text": "District and County data, no school data"
+  },
+  {
+    "objectID": "data/MATH/SOURCEDATA-MATH.html#cleaned-data-files-data_math-spring-yyyy.csv",
+    "href": "data/MATH/SOURCEDATA-MATH.html#cleaned-data-files-data_math-spring-yyyy.csv",
+    "title": "Open School Data (NY)",
+    "section": "",
+    "text": "District and County data, no school data"
+  },
+  {
+    "objectID": "data/MATH/SOURCEDATA-MATH.html#source-data-r-script-to-create-the-clean-data-file",
+    "href": "data/MATH/SOURCEDATA-MATH.html#source-data-r-script-to-create-the-clean-data-file",
+    "title": "Open School Data (NY)",
+    "section": "SOURCE DATA, R script to Create the Clean DATA file:",
+    "text": "SOURCE DATA, R script to Create the Clean DATA file:\n\nSource Data, “Report Card Database” from: https://data.nysed.gov/downloads.php\n\nR Script to clean it: Clean_MATH_ANYYEAR-filePerSeason.R"
+  },
+  {
     "objectID": "data/SPENDING,ENROLLMENT/SOURCEDATA-SPENDING,ENROLLMENT.html",
     "href": "data/SPENDING,ENROLLMENT/SOURCEDATA-SPENDING,ENROLLMENT.html",
     "title": "Open School Data (NY)",
@@ -68,34 +96,6 @@
     "title": "Open School Data (NY)",
     "section": "ST-3:",
     "text": "ST-3:\n\nIt relects all spending (SPED (from A(gen ed) and F(special funding) and SPED exclusions, and non SPED spending too\nIt is the root source of all finanical data - the ESS/SLFS spreadsheet, MOE, etc (which each excluding different things in their Special Ed totals and exclusions)."
-  },
-  {
-    "objectID": "data/Future/LRE,PLACEMENT/SOURCEDATA---enrollment-nonpublic.html",
-    "href": "data/Future/LRE,PLACEMENT/SOURCEDATA---enrollment-nonpublic.html",
-    "title": "Open School Data (NY)",
-    "section": "",
-    "text": "**Cleaned DATA file: enrollment-by-district-of-residence-nonpublic.csv * with school years (ending): 2021-2025\n**SOURCE DATA, and Steps to Clean:\n* Source Data: annual “enrollment-by-districts-of-residence-and-attendance-nonpublic-20XX-XX.xlsx” files, from: https://www.p12.nysed.gov/irs/statistics/nonpublic/home.html\n* R Script to clean and merge them: enrollment-by-districts-of-residence-nonpublic–MergeClean.R"
-  },
-  {
-    "objectID": "data/MATH/SOURCEDATA-MATH.html",
-    "href": "data/MATH/SOURCEDATA-MATH.html",
-    "title": "Open School Data (NY)",
-    "section": "",
-    "text": "District and County data, no school data"
-  },
-  {
-    "objectID": "data/MATH/SOURCEDATA-MATH.html#cleaned-data-files-data_math-spring-yyyy.csv",
-    "href": "data/MATH/SOURCEDATA-MATH.html#cleaned-data-files-data_math-spring-yyyy.csv",
-    "title": "Open School Data (NY)",
-    "section": "",
-    "text": "District and County data, no school data"
-  },
-  {
-    "objectID": "data/MATH/SOURCEDATA-MATH.html#source-data-r-script-to-create-the-clean-data-file",
-    "href": "data/MATH/SOURCEDATA-MATH.html#source-data-r-script-to-create-the-clean-data-file",
-    "title": "Open School Data (NY)",
-    "section": "SOURCE DATA, R script to Create the Clean DATA file:",
-    "text": "SOURCE DATA, R script to Create the Clean DATA file:\n\nSource Data, “Report Card Database” from: https://data.nysed.gov/downloads.php\n\nR Script to clean it: Clean_MATH_ANYYEAR-filePerSeason.R"
   },
   {
     "objectID": "index.html",
