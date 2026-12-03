@@ -427,6 +427,7 @@ fig2 = {
 * Sourcedata (webpage): [NYSED Report Card](https://data.nysed.gov/lists.php?type=district")
 * (X%) = % of Students Proficient = 100 x #Proficient/Total# in Cohort
 * A missing bar indicates data is unavailable (likely due to small cohort size)
+* Not Tested - includes 7th and 8th graders opt-outs and students who take the Math Regents instead
 :::
 
 ## ${cohortPlot1_short}
@@ -573,75 +574,76 @@ fig1 = {
 * Sourcedata (webpage): [NYSED Report Card](https://data.nysed.gov/lists.php?type=district")
 * (X%) = % of Students Proficient = 100 x #Proficient/Total# in Cohort
 * A missing bar indicates data is unavailable (likely due to small cohort size)
+* Not Tested - includes 7th and 8th graders opt-outs and students who take the Math Regents instead
 :::
 
+<!-- Commenting Out because some opt outs are due to students taking the regents -->
+<!-- ## Equity Gap -->
+<!-- ```{ojs} -->
+<!-- //| column: screen -->
+<!-- html` -->
+<!--   <div> -->
+<!--     <div style="break-after: page; page-break-after: always;"></div> -->
+<!--   </div> -->
+<!-- ` -->
 
-## Equity Gap
-```{ojs}
-//| column: screen
-html`
-  <div>
-    <div style="break-after: page; page-break-after: always;"></div>
-  </div>
-`
+<!-- fig3 = { -->
+<!--   const width = 1000; -->
+<!--   const barHeight = 24; -->
+<!--   const height = 150 + gapData.length * barHeight; -->
+<!--   const entityOrder = gapData.map(d => d.entity).reverse(); -->
 
-fig3 = {
-  const width = 1000;
-  const barHeight = 24;
-  const height = 150 + gapData.length * barHeight;
-  const entityOrder = gapData.map(d => d.entity).reverse();
+<!--   return Plot.plot({ -->
+<!--     width, height, -->
+<!--     marginLeft: 175, -->
+<!--     marginRight: 90, -->
+<!--     marginTop: 15, -->
+<!--     marginBottom: 40, -->
+<!--     style: { fontSize: "14px" }, -->
+<!--     title: `Equity Gap, %Proficient (${cohortPlot1_shortshort} - ${cohortPlot2_shortshort})`, -->
+<!--     subtitle: `County: ${inputSels.county}, Grade: ${inputSels.grade.slice(3)}, Year-ending: ${shared_data[0].YEAR}`, -->
 
-  return Plot.plot({
-    width, height,
-    marginLeft: 175,
-    marginRight: 90,
-    marginTop: 15,
-    marginBottom: 40,
-    style: { fontSize: "14px" },
-    title: `Equity Gap, %Proficient (${cohortPlot1_shortshort} - ${cohortPlot2_shortshort})`,
-    subtitle: `County: ${inputSels.county}, Grade: ${inputSels.grade.slice(3)}, Year-ending: ${shared_data[0].YEAR}`,
-    
-    x: { label: "Percent Proficient Gap", labelAnchor: "center", labelArrow: "none", domain: [-40, 80] },
-    y: { label: null, domain: entityOrder, tickSize: 0 },
-    
-    marks: [
-      Plot.ruleX([0], { stroke: "black", strokeWidth: 1 }),
-      
-      Plot.barX(gapData, {
-        x1: 0,
-        x2: d => d.gap,
-        y: d => d.entity,
-        fill: d => d.gap >= 0 ? "#D95C5C" : "#2F7F73",
-        fillOpacity: d => Math.max(0.15, 0.35 + 0.65 * ((100 - d.optOutPct) / 100)),
-        stroke: "black",
-        strokeWidth: 0.5}),
+<!--     x: { label: "Percent Proficient Gap", labelAnchor: "center", labelArrow: "none", domain: [-40, 80] }, -->
+<!--     y: { label: null, domain: entityOrder, tickSize: 0 }, -->
 
-// Text in bar, %Gap
-      Plot.text(gapData, {
-        x: d => d.gap >= 0 ? 3 : -3,
-        y: d => d.entity,
-        text: d => `${d.gap.toFixed(1)}%`,
-        textAnchor: d => d.gap >= 0 ? "start" : "end",
-        fontSize: "11px",
-        fill: "white"
-      }),
-      
-// Text at end of bar, % Prof (SWD, or low econ)
-      Plot.text(gapData, {
-        x: d => d.gap,
-        y: d => d.entity,
-        text: d => `(${d.Perc_prof_plot1.toFixed(0)}%-${d.Perc_prof_plot2.toFixed(0)}%)`,
-        fontSize: "10px",
-        fill: "#333333",
-        textAnchor: d => d.gap >= 0 ? "start" : "end",
-        dx: 28
-      })
-      
-    ] 
-  }); 
-}
+<!--     marks: [ -->
+<!--       Plot.ruleX([0], { stroke: "black", strokeWidth: 1 }), -->
 
-```
+<!--       Plot.barX(gapData, { -->
+<!--         x1: 0, -->
+<!--         x2: d => d.gap, -->
+<!--         y: d => d.entity, -->
+<!--         fill: d => d.gap >= 0 ? "#D95C5C" : "#2F7F73", -->
+<!--         fillOpacity: d => Math.max(0.15, 0.35 + 0.65 * ((100 - d.optOutPct) / 100)), -->
+<!--         stroke: "black", -->
+<!--         strokeWidth: 0.5}), -->
+
+<!-- // Text in bar, %Gap -->
+<!--       Plot.text(gapData, { -->
+<!--         x: d => d.gap >= 0 ? 3 : -3, -->
+<!--         y: d => d.entity, -->
+<!--         text: d => `${d.gap.toFixed(1)}%`, -->
+<!--         textAnchor: d => d.gap >= 0 ? "start" : "end", -->
+<!--         fontSize: "11px", -->
+<!--         fill: "white" -->
+<!--       }), -->
+
+<!-- // Text at end of bar, % Prof (SWD, or low econ) -->
+<!--       Plot.text(gapData, { -->
+<!--         x: d => d.gap, -->
+<!--         y: d => d.entity, -->
+<!--         text: d => `(${d.Perc_prof_plot1.toFixed(0)}%-${d.Perc_prof_plot2.toFixed(0)}%)`, -->
+<!--         fontSize: "10px", -->
+<!--         fill: "#333333", -->
+<!--         textAnchor: d => d.gap >= 0 ? "start" : "end", -->
+<!--         dx: 28 -->
+<!--       }) -->
+
+<!--     ]  -->
+<!--   });  -->
+<!-- } -->
+
+<!-- ``` -->
 <a data-bs-toggle="collapse"
    href="#notesCollapse"
    role="button"

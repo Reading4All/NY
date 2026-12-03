@@ -18,13 +18,15 @@ website:
     left:
       - text: "PLOTS & DATA"
         menu:
-          - text: "ELA Scores, Growth, to 2026"
-            href: plots/DistrictELAGrowth-to2026.html
           - text: "ELA Scores, byCounty, 2026"
             href: plots/ELAcountyreport-2026.html
+          - text: "ELA Scores, Growth, to 2026"
+            href: plots/DistrictELAGrowth-to2026.html
           - text: "---"
           - text: "MATH Scores, byCounty, 2026"
             href: plots/MATHcountyreport-2026.html
+          - text: "MATH Scores, Growth, to 2026"
+            href: plots/DistrictMATHGrowth-to2026.html
           - text: "---"
           - text: "Salaries & Staff Counts, 2025"
             href: plots/DistrictStaffCountsSalaries-to2025.html
