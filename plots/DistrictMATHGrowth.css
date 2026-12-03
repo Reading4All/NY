@@ -1,0 +1,112 @@
+/* DistrictMATHGrowth.qmd - page-specific rules.
+   Shared rules (h2, input toolbar, notes font, and the print rules that hide
+   the toolbar/header/tabs/code, strip card chrome and repeat the footer)
+   live in ../custom.scss. */
+
+/* Put plots side-by-side on desktop */
+@media (min-width: 768px) {
+  .panel-tabset .tab-pane.active {
+    display: grid !important;
+    grid-template-columns: 1fr 1fr;
+    gap: 20px;
+  }
+
+  .panel-tabset .tab-pane.active > .cell {
+    width: 100% !important;
+    max-width: none !important;
+  }
+}
+
+/* Stack on smaller screens */
+@media (max-width: 767px) {
+  .panel-tabset .tab-pane.active {
+    display: block !important;
+  }
+}
+
+/* Print: portrait, with room at the bottom for the fixed footer */
+@page {
+  size: portrait;
+  margin-left: 0.5in;     /* gives the plots a clean border on the paper */
+  margin-bottom: 0.9in;   /* reserves space so plots aren't hidden behind the footer */
+}
+
+@media print {
+
+  /* --- Show ALL tabs, not just the currently active one ---
+     Bootstrap tabsets hide inactive .tab-pane elements on screen;
+     for print we need every tab's content visible and stacked.
+     Forcing block display (instead of bslib's flex/grid fill layout)
+     also matters below - page breaks are unreliable inside flex/grid
+     containers, so everything from .tab-content down needs to be
+     plain block flow for print. */
+  .panel-tabset .tab-content,
+  .panel-tabset .tab-content > .tab-pane,
+  .panel-tabset .tab-pane .card,
+  .panel-tabset .tab-pane .bslib-card,
+  .panel-tabset .tab-pane .card-body,
+  .panel-tabset .tab-pane .html-fill-container {
+    display: block !important;
+    opacity: 1 !important;
+    visibility: visible !important;
+    height: auto !important;
+  }
+
+  /* --- Flatten every ancestor of the tabset too ---
+     Quarto dashboards (bslib) lay out the WHOLE page with nested
+     flex/grid "fillable" containers. break-before/after/inside are only
+     honored inside a normal block flow: if ANY ancestor between the page
+     root and .tab-pane is still flex or grid, page breaks are silently
+     ignored. So reset the ancestor chain too, not just the tabset's own
+     internals. */
+  body,
+  .quarto-dashboard,
+  .quarto-dashboard-content,
+  main.quarto-dashboard-content,
+  .dashboard-page,
+  .dashboard-row,
+  .dashboard-column,
+  .bslib-grid,
+  .bslib-gap-spacing,
+  .html-fill-container,
+  .html-fill-item,
+  .column-screen,
+  .column-page,
+  .panel-tabset {
+    display: block !important;
+    height: auto !important;
+    max-height: none !important;
+    min-height: 0 !important;
+    overflow: visible !important;
+  }
+
+  /* --- One tab (its 2 plots) per printed page --- */
+  .panel-tabset .tab-pane {
+    break-after: page !important;        /* modern property */
+    page-break-after: always !important; /* legacy fallback for older print engines */
+    break-inside: avoid !important;
+    page-break-inside: avoid !important;
+  }
+
+  /* Don't force a blank page after the very last tab */
+  .panel-tabset .tab-pane:last-child {
+    break-after: auto !important;
+    page-break-after: auto !important;
+  }
+
+  /* Belt-and-suspenders: also force a break BEFORE every tab-pane
+     except the first (break-before on the element itself is often
+     honored more reliably than break-after on the sibling before it). */
+  .panel-tabset .tab-pane:not(:first-child) {
+    break-before: page !important;
+    page-break-before: always !important;
+  }
+
+  /* Keep each plot (and its title/legend) from splitting across pages */
+  .panel-tabset .tab-pane figure,
+  .panel-tabset .tab-pane .observablehq,
+  .panel-tabset .tab-pane svg {
+    break-inside: avoid;
+    page-break-inside: avoid;
+  }
+}
