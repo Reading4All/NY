@@ -424,6 +424,7 @@ fig2 = {
 * Sourcedata (download): [NYSED Report Card DB]("https://data.nysed.gov/downloads.php"), "Annual EM ELA", spring data
 * Sourcedata (webpage): [NYSED Report Card](https://data.nysed.gov/lists.php?type=district")
 * (X%) = % of Students Proficient = 100 x #Proficient/Total# in Cohort
+* A missing bar indicates data is unavailable (likely due to small cohort size)
 :::
 
 ## ${cohortPlot1_short}
@@ -567,6 +568,7 @@ fig1 = {
 * Sourcedata (download): [NYSED Report Card DB]("https://data.nysed.gov/downloads.php"), "Annual EM ELA", spring data
 * Sourcedata (webpage): [NYSED Report Card](https://data.nysed.gov/lists.php?type=district")
 * (X%) = % of Students Proficient = 100 x #Proficient/Total# in Cohort
+* A missing bar indicates data is unavailable (likely due to small cohort size)
 :::
 
 
