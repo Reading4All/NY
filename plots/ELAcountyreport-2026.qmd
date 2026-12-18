@@ -199,8 +199,8 @@ viewof inputSels = guard(
 //        width: 75
       }),
       
-      cohort: Inputs.select(new Map([ ["IEP / no IEP", "SWD"], ["Econ.Disadvantaged / not", "Econ"] ]), {
-        value: "SWD",   // ← was "SWD", which doesn't exist in the map
+      cohort: Inputs.select(new Map([ ["IEP / no IEP", "SWD"], ["Econ.Disadvantaged / not", "Econ"], ["All Students", "All"] ]), {
+        value: "SWD",
         label: "Cohorts:",
         required: true
 //        width: 75
@@ -226,17 +226,19 @@ _autoSubmit = {
 
 ```{ojs}
 //| output: false
-cohortPlot1 = inputSels.cohort == "SWD" ? "General Education Students" : "Not Economically Disadvantaged"
-cohortPlot1_short = inputSels.cohort == "SWD" ? "no IEP (Gen Ed)" : "Not EconDis."
-cohortPlot1_shortshort = inputSels.cohort == "SWD" ? "no IEP" : "Not EconDis."
+// "All" = single-plot mode (only cohortPlot1 is shown)
+cohortPlot1 = inputSels.cohort == "All" ? "All Students" : inputSels.cohort == "SWD" ? "General Education Students" : "Not Economically Disadvantaged"
+cohortPlot1_short = inputSels.cohort == "All" ? "All Students" : inputSels.cohort == "SWD" ? "no IEP (Gen Ed)" : "Not EconDis."
+cohortPlot1_shortshort = inputSels.cohort == "All" ? "All Students" : inputSels.cohort == "SWD" ? "no IEP" : "Not EconDis."
 
 ```
 
 ```{ojs}
 //| output: false
-cohortPlot2 = inputSels.cohort == "SWD" ? "Students with Disabilities" : "Economically Disadvantaged"
-cohortPlot2_short = inputSels.cohort == "SWD" ? "IEP (SWD)" : "EconDis."
-cohortPlot2_shortshort = inputSels.cohort == "SWD" ? "IEP" : "EconDis."
+// when "All", plot 2 / equity gap are hidden; names are placeholders only
+cohortPlot2 = inputSels.cohort == "All" ? "All Students" : inputSels.cohort == "SWD" ? "Students with Disabilities" : "Economically Disadvantaged"
+cohortPlot2_short = inputSels.cohort == "All" ? "All Students" : inputSels.cohort == "SWD" ? "IEP (SWD)" : "EconDis."
+cohortPlot2_shortshort = inputSels.cohort == "All" ? "All Students" : inputSels.cohort == "SWD" ? "IEP" : "EconDis."
 
 ```
 
@@ -274,6 +276,25 @@ gapData = shared_dataFiltered1
   })
   .filter(d => d !== null)
   .sort((a, b) => b.gap - a.gap);
+```
+
+```{ojs}
+//| output: false
+// Tab order in the tabset: 0 = cohortPlot2, 1 = cohortPlot1, 2 = Equity Gap.
+// For "All Students" only cohortPlot1 (tab 1) is shown; otherwise show all three, starting on tab 0.
+tabVisibility = {
+  const onlyPlot1 = inputSels.cohort === "All";
+  const tabset = document.querySelector(".panel-tabset");
+  if (!tabset) return;
+  // CSS hook: countyreport.css hides panes 1 and 3 (desktop + print) when this class is set
+  tabset.classList.toggle("only-plot1", onlyPlot1);
+  const items = Array.from(tabset.querySelectorAll(":scope > .nav-tabs > .nav-item"));
+  if (items.length < 3) return;
+  [0, 2].forEach(i => { items[i].style.display = onlyPlot1 ? "none" : ""; });
+  const target = onlyPlot1 ? items[1] : items[0];
+  const link = target.querySelector(".nav-link");
+  if (link && !link.classList.contains("active")) link.click();
+}
 ```
 
 ::: {.column-screen}
@@ -412,15 +433,15 @@ fig2 = {
 }
 ```
 <a data-bs-toggle="collapse"
-   href="#notesCollapse"
+   href="#notesCollapse1"
    role="button"
    aria-expanded="false"
-   aria-controls="notesCollapse"
+   aria-controls="notesCollapse1"
    class="footer-bar notes-toggle-link">
   <span class="toggle-sign"></span>Data Sources &amp; Notes
 </a>
 
-::: {#notesCollapse .collapse}
+::: {#notesCollapse1 .collapse}
 * Sourcedata (download): [NYSED Report Card DB]("https://data.nysed.gov/downloads.php"), "Annual EM ELA", spring data
 * Sourcedata (webpage): [NYSED Report Card](https://data.nysed.gov/lists.php?type=district")
 * (X%) = % of Students Proficient = 100 x #Proficient/Total# in Cohort
@@ -556,15 +577,15 @@ fig1 = {
 }
 ```
 <a data-bs-toggle="collapse"
-   href="#notesCollapse"
+   href="#notesCollapse2"
    role="button"
    aria-expanded="false"
-   aria-controls="notesCollapse"
+   aria-controls="notesCollapse2"
    class="footer-bar notes-toggle-link">
   <span class="toggle-sign"></span>Data Sources &amp; Notes
 </a>
 
-::: {#notesCollapse .collapse}
+::: {#notesCollapse2 .collapse}
 * Sourcedata (download): [NYSED Report Card DB](https://data.nysed.gov/downloads.php) (Annual EM ELA spring databases)
 * Sourcedata (webpage): [NYSED Report Card](https://data.nysed.gov/lists.php?type=district)
   or update [this direct link](https://data.nysed.gov/essa.php?instid=800000038068&year=2026&createreport=1&38MATH=1) with the year(2026) and district code(800000038068) you'd like<br>
@@ -641,15 +662,15 @@ fig3 = {
 
 ```
 <a data-bs-toggle="collapse"
-   href="#notesCollapse"
+   href="#notesCollapse3"
    role="button"
    aria-expanded="false"
-   aria-controls="notesCollapse"
+   aria-controls="notesCollapse3"
    class="footer-bar notes-toggle-link">
   <span class="toggle-sign"></span>Data Sources &amp; Notes
 </a>
 
-::: {#notesCollapse .collapse}
+::: {#notesCollapse3 .collapse}
 * Sourcedata (download): [NYSED Report Card DB]("https://data.nysed.gov/downloads.php"), "Annual EM ELA", spring data
 * Sourcedata (webpage): [NYSED Report Card](https://data.nysed.gov/lists.php?type=district")
 * (X%) = % of Students Proficient = 100 x #Proficient/Total# in Cohort

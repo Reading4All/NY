@@ -58,6 +58,11 @@ figcaption {
     justify-self: left !important;       /* centers it horizontally */
     max-width: calc(50% - 15px) !important; /* matches ONE column's actual width (half the gap subtracted) */
   }
+
+  /* "All Students" selected: show only the middle pane (cohortPlot1) */
+  body .panel-tabset.only-plot1 > .tab-content > .tab-pane:not(:nth-child(2)) {
+    display: none !important;
+  }
 }
 
 @media print {
@@ -160,6 +165,26 @@ figcaption {
   #tabset-1-3 {
     page-break-after: avoid !important;
     break-after: avoid !important;
+  }
+
+  /* "All Students" selected: print only the middle plot, no trailing page break */
+  .panel-tabset.only-plot1 #tabset-1-1,
+  .panel-tabset.only-plot1 #tabset-1-3 {
+    display: none !important;
+  }
+  .panel-tabset.only-plot1 #tabset-1-2 {
+    page-break-after: avoid !important;
+    break-after: avoid !important;
+  }
+
+  /* Expand the collapsible "Data Sources & Notes" blocks when printing */
+  [id^="notesCollapse"],
+  [id^="notesCollapse"].collapse:not(.show),
+  [id^="notesCollapse"].collapsing {
+    display: block !important;
+    visibility: visible !important;
+    height: auto !important;
+    overflow: visible !important;
   }
 
   /* Document size layout reset */
